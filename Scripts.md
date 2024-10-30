@@ -21,6 +21,11 @@ Information about each part of the module can be accessed through these variable
    * The symbol the integers refer to can be found in the `SymbolCharacters` array. Keep in mind that some of these symbols will not appear in the Unity log.
 * `Alphabet`: Contains the exact string used on the button labels. If the label has four characters then it automatically places a newline in the middle, so keep that in mind when accessing it.
 * `Piano`: Refers to the octave the piano will use. This value is used in the Puzzle class when pressing a piano key to select the correct audio clip to play.
+   * The index of each piano key (0-11) can be found in the `PianoKeys` enum.
+* `Arrows`: Contains integers that refer to which colors are used and the order they appear in.
+   * The number the integer refers to can be found in the `ArrowColors` enum.
+   * The index of each color within the `Arrows` array refers to the `ArrowDirections` enum.
+      * For example, the color of the Up-Right arrow can be found by using `Arrows[(int)ArrowDirections.UpRight]`
 
 
 ### Static Fields
