@@ -26,13 +26,43 @@ Information about each part of the module can be accessed through these variable
    * The number the integer refers to can be found in the `ArrowColors` enum.
    * The index of each color within the `Arrows` array refers to the `ArrowDirections` enum.
       * For example, the color of the Up-Right arrow can be found by using `Arrows[(int)ArrowDirections.UpRight]`
+   * The color values used for the lights can be found in the `ArrowLightColors` array.
+* `BulbInfo`: Bools that determine information about both bulbs. These are the exact same as the info from The Bulb module, just with another bulb added. This information is always accessible in the code itself if you're using Visual Studio.
+   * Each index refers to the following info (It's weird so that this information can be iterated through if needed):
+      * 0 = Is Bulb 1 opaque?
+      * 1 = Is Bulb 2 opaque?
+      * 2 = Does Bulb 1 start on?
+      * 3 = Does Bulb 2 start on?
+      * 4 = Is the O button on the left?
+* `BulbColors`: Integers that determine the colors of the bulbs.
+   * Names of the colors can be found in the `BulbColorNames` enum.
+   * The values used for the colors (to tint the material and for the lights) can be found in the `BulbColorValues` array.
+* `Identity`: Integers that determine what appears on the identity card.
+   * Index 0 refers to the face, the array used is `IdentityNames`.
+   * Index 1 refers to the item, the array used is `IdentityItems`.
+   * Index 2 refers to the location, the array used is `IdentityLocations`.
+   * Index 3 refers to the rarity, the array used is `IdentityRarity`.
+* `ResistorReversed`: Bools used to determine if the resistors have reversed reading order or not. True means it is reversed (right->left), otherwise it's normal (left->right).
+* `ResistorColors`: Integers used to determine the colors used on the resistors.
+   * The colors the integers refer to can be found in the `ResistorColorNames` enum.
+   * Regardless of the value of `ResistorReversed`, the indexes refer to the order on the module (left->right). The colors alternate in order between each resistor.
+      * A formula can be used to determine the exact index of the resistor color you want:
+      * `ResistorColors[ (zero-based index of the resistor) + (zero-based index of the strip * 2) ]`
+         * The resistors are numbered 0-1 (top->down) and the strips are numbered 0-3 (left->right).
+         * For example, the second color of the second resistor can be found by using `ResistorColors[2 + 2]`
+* `TimerDisplay`: The number value displayed on the timer. This value should not exceed 5 digits. It will automatically have 0s prepended if it's not 5 digits.
+* `WordDisplay`: The exact string displayed on the word display. The list of words can be found in the `WordList` array.
+* `NumberDisplay`: The number value displayed on the number display. This value must be between 0-9.
+* `Morse`: The string being transmitted on the Morse LED. This must be A-Z and 0-9.
+* `MeterColor`: An integer that represents the color of the meter. The colors referred to can be found in the `MeterColors` enum.
+* `MeterValue`: A double that represents the exact value of the meter. This value should be rounded according to what's used in ComponentInfo to prevent ambiguity.
 
 
 ### Static Fields
 * Strings: Some of these are used directly in the module as text objects, while others are there for logging purposes only.
 * Dictionary: Each dictionary has a specific purpose, which is explained using the summary tag within the code.
 * Enums: Primarily for colors, though there is an enum for the piano keys and the arrow directions. They can make programming a module easier and also make the code more readable.
-* Colors: These serve two purposes: one for the button text color so it can always be read regardless of the color, and also to store the light colors used in Arrows and Bulbs
+* Colors: These serve two purposes: one for the button text color so it's always visible regardless of button color, and also to store the light colors used in Arrows and Bulbs.
 
 ***
 
