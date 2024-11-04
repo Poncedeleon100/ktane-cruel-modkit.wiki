@@ -78,6 +78,13 @@ There are a handful of methods at the end intended to work with the example logg
 
 Main script, handles selection of components.
 
+### Public Variables
+These variables are referred to within the Puzzle class and submodule classes.
+* `IsModuleSolved`: Checks if the module is already solved or not. Used to make buttons on the module do nothing when interacted with.
+* `CheckValidComponents`: Verifies that the currently enabled set of components are correct. Used to validate interactions on the module.
+* `IsAnimating`: Checks if the module is animating. This ONLY refers to the component reveal/hide animations; everything on the module should do nothing while these animations are playing.
+* `IsSolving`: Checks if the module is being solved. This is used to prevent the active components from being changed during solving. `StartSolve` is used to set this to true.
+
 ### Setting Components
 Like with `ComponentInfo`, there are separate methods for each component to handle setting them properly. They can be found in the `SetUpComponents` method. Each method will refer to the main `ComponentInfo` class, so be sure that's updated accordingly before calling.
 
