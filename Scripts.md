@@ -64,20 +64,58 @@ Information about each part of the module can be accessed through these variable
 * Enums: Primarily for colors, though there is an enum for the piano keys and the arrow directions. They can make programming a module easier and also make the code more readable.
 * Colors: These serve two purposes: one for the button text color so it's always visible regardless of button color, and also to store the light colors used in Arrows and Bulbs.
 
+
+### Info Generation
+There is a separate method present that generates the info for each component. Feel free to use these if all you want to do is regenerate something using the default method. If you want to customize how the info is generated, create a new method in the puzzle class you're creating.
+
+
+### Logging
+There are a handful of methods at the end intended to work with the example logging messages (`TestPuzzle`). They simplify logging the component info.
+
 ***
 
 ## `CruelModkitScript`
 
 Main script, handles selection of components.
 
+### Setting Components
+Like with `ComponentInfo`, there are separate methods for each component to handle setting them properly. They can be found in the `SetUpComponents` method. Each method will refer to the main `ComponentInfo` class, so be sure that's updated accordingly before calling.
+
+### Regen Animations
+There are several methods present to allow for certain components to be regenerated without looking weird, if the module calls for it. Each method will hide the specified component, call the corresponding component set method, and then show the component again.
+* `RegenWires`
+   * `ResetWires` - Sets all wires to have the uncut wire model and allows them to be interactable again. This is automatically called within `RegenWires`.
+* `RegenButton`
+* `RegenSymbols`
+* `RegenAlphabet`
+* `RegenArrows`
+* `RegenBulbs`
+
+***
+
 ## `CruelModkitSettings`
 
 Settings for the module (currently only contains the submodule to test).
+
+***
 
 ## `ModConfig`
 
 Handles reading and writing settings.
 
+***
+
 ## `Puzzle`
 
-Base class for every puzzle. Provides checks to determine if a given component is supposed to be included.
+Base class for every puzzle. Also serves as the default behavior for every component. Actual puzzles with solvable mechanics override individual button methods, and the rest are inherited (they do nothing in theory but in practice will usually strike if interacted with).
+
+### Puzzle Fields
+There are two readonly fields that hold some information about the module state.
+* `WiresCut`: Used to keep track of which wires were cut. Add the corresponding int value of the wire that was cut to this list whenever a wire gets cut. Remember to clear this list if you make use of the `RegenWires()` method.
+* `BulbScrewedIn`: Keeps track of the bulb states. For simplicity, it's a bool array that starts off as true. Negate the value when the bulb is interacted with AFTER starting the animation to ensure that the screw/unscrew animation will properly play. There are no clipping issues on the bulbs, so they can remain in the unscrewed state and the module can go through its solve animation safely
+
+### Arrow Flash IEnumerators
+These are present to make the arrow flashing consistent across modules.
+* `HandleArrowFlashAll`: Flashes every arrow light. Doesn't seem very useful initially, but The Modkit uses it as a way to demonstrate that something on the module changed. For example, resetting your position in a maze.
+* `HandleArrowFlash`: Flashes a single specified arrow light.
+* `CurrentFlashingArrow`: Used to store either of the coroutines above, so they can be easily stopped and started at any point.
