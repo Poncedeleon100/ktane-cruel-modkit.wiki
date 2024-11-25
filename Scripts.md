@@ -19,7 +19,7 @@ Information about each part of the module can be accessed through these variable
    * The color the integers refer to can be found in the `MainColors` enum.
 * `Symbols`: Contains integers that refer to which symbols are used.
    * The symbol the integers refer to can be found in the `SymbolCharacters` array. Keep in mind that some of these symbols will not appear in the Unity log.
-* `Alphabet`: Contains the exact string used on the button labels. If the label has four characters then it automatically places a newline in the middle, so keep that in mind when accessing it.
+* `Alphabet`: Contains the exact string used on the button labels.
 * `Piano`: Refers to the octave the piano will use. This value is used in the Puzzle class when pressing a piano key to select the correct audio clip to play.
    * The index of each piano key (0-11) can be found in the `PianoKeys` enum.
 * `Arrows`: Contains integers that refer to which colors are used and the order they appear in.
@@ -27,13 +27,9 @@ Information about each part of the module can be accessed through these variable
    * The index of each color within the `Arrows` array refers to the `ArrowDirections` enum.
       * For example, the color of the Up-Right arrow can be found by using `Arrows[(int)ArrowDirections.UpRight]`
    * The color values used for the lights can be found in the `ArrowLightColors` array.
-* `BulbInfo`: Bools that determine information about both bulbs. These are the exact same as the info from The Bulb module, just with another bulb added. This information is always accessible in the code itself if you're using Visual Studio.
-   * Each index refers to the following info (It's weird so that this information can be iterated through if needed):
-      * 0 = Is Bulb 1 opaque?
-      * 1 = Is Bulb 2 opaque?
-      * 2 = Does Bulb 1 start on?
-      * 3 = Does Bulb 2 start on?
-      * 4 = Is the O button on the left?
+* `BulbOpaque`: Bools that determine whether the bulb is opaque or not.
+* `BulbOn`: Bools that determine whether the bulb starts on or not.
+* `BulbOLeft`: This bool
 * `BulbColors`: Integers that determine the colors of the bulbs.
    * Names of the colors can be found in the `BulbColorNames` enum.
    * The values used for the colors (to tint the material and for the lights) can be found in the `BulbColorValues` array.
@@ -45,11 +41,7 @@ Information about each part of the module can be accessed through these variable
 * `ResistorReversed`: Bools used to determine if the resistors have reversed reading order or not. True means it is reversed (right->left), otherwise it's normal (left->right).
 * `ResistorColors`: Integers used to determine the colors used on the resistors.
    * The colors the integers refer to can be found in the `ResistorColorNames` enum.
-   * Regardless of the value of `ResistorReversed`, the indexes refer to the order on the module (left->right). The colors alternate in order between each resistor.
-      * A formula can be used to determine the exact index of the resistor color you want:
-      * `ResistorColors[ (zero-based index of the resistor) + (zero-based index of the strip * 2) ]`
-         * The resistors are numbered 0-1 (top->down) and the strips are numbered 0-3 (left->right).
-         * For example, the second color of the second resistor can be found by using `ResistorColors[2 + 2]`
+   * Regardless of the value of `ResistorReversed`, the indexes refer to the order on the module (left->right, top->bottom).
 * `TimerDisplay`: The number value displayed on the timer. This value should not exceed 5 digits. It will automatically have 0s prepended if it's not 5 digits.
 * `WordDisplay`: The exact string displayed on the word display. The list of words can be found in the `WordList` array.
 * `NumberDisplay`: The number value displayed on the number display. This value must be between 0-9.
