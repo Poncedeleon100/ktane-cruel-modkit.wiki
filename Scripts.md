@@ -91,6 +91,11 @@ There are several methods present to allow for certain components to be regenera
 * `RegenArrows`
 * `RegenBulbs`
 
+### Solve/Strike and Logging Methods
+* `SolveModule(string format, params object[] args)` - Solves the module, allows you to log alongside the solve, and starts the solving animations (also stops the Morse code LED).
+* `Strike(string format, params object[] args)` - Same as above but for strikes instead. This is a wawa method.
+* `Log(string format, params object[] args)` - Another wawa method. You don't need to include the module name and ID here, it will automatically be inserted.
+
 ***
 
 ## [Puzzle](../../blob/master/Assets/ModScripts/Puzzle.cs)
