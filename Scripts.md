@@ -1,4 +1,4 @@
-## `ComponentInfo`
+## [ComponentInfo](../../blob/master/Assets/ModScripts/ComponentInfo.cs)
 * Generates component info to be used in the main script and puzzle script
 * Contains static fields that refer to the colors and strings used in the module
 * Contains methods that allow for easy logging and methods for generating specific components
@@ -41,7 +41,8 @@ Information about each part of the module can be accessed through these variable
 * `ResistorReversed`: Bools used to determine if the resistors have reversed reading order or not. True means it is reversed (right->left), otherwise it's normal (left->right).
 * `ResistorColors`: Integers used to determine the colors used on the resistors.
    * The colors the integers refer to can be found in the `ResistorColorNames` enum.
-   * Regardless of the value of `ResistorReversed`, the indexes refer to the order on the module (left->right, top->bottom).
+   * Regardless of the value of `ResistorReversed`, the indices refer to the order on the module (left->right, top->bottom).
+* `ResistorText`: Strings that store the resistor port letters. Like with `ResistorColors`, the indices refer to the order on the module (left->right, top->bottom).
 * `TimerDisplay`: The number value displayed on the timer. This value should not exceed 5 digits. It will automatically have 0s prepended if it's not 5 digits.
 * `WordDisplay`: The exact string displayed on the word display. The list of words can be found in the `WordList` array.
 * `NumberDisplay`: The number value displayed on the number display. This value must be between 0-9.
@@ -62,11 +63,11 @@ There is a separate method present that generates the info for each component. F
 
 
 ### Logging
-There are a handful of methods at the end intended to work with the example logging messages (`TestPuzzle`). They simplify logging the component info.
+There are a handful of methods at the end intended to work with the example logging messages ([Template Puzzle](../../blob/master/Assets/ModScripts/TemplatePuzzle.cs)). They simplify logging the component info.
 
 ***
 
-## `CruelModkitScript`
+## [CruelModkitScript](../../blob/master/Assets/ModScripts/CruelModkitScript.cs)
 
 Main script, handles selection of components.
 
@@ -92,19 +93,7 @@ There are several methods present to allow for certain components to be regenera
 
 ***
 
-## `CruelModkitSettings`
-
-Settings for the module (currently only contains the submodule to test).
-
-***
-
-## `ModConfig`
-
-Handles reading and writing settings.
-
-***
-
-## `Puzzle`
+## [Puzzle](../../blob/master/Assets/ModScripts/Puzzle.cs)
 
 Base class for every puzzle. Also serves as the default behavior for every component. Actual puzzles with solvable mechanics override individual button methods, and the rest are inherited (they do nothing in theory but in practice will usually strike if interacted with).
 
@@ -118,3 +107,9 @@ These are present to make the arrow flashing consistent across modules.
 * `HandleArrowFlashAll`: Flashes every arrow light. Doesn't seem very useful initially, but The Modkit uses it as a way to demonstrate that something on the module changed. For example, resetting your position in a maze.
 * `HandleArrowFlash`: Flashes a single specified arrow light.
 * `CurrentFlashingArrow`: Used to store either of the coroutines above, so they can be easily stopped and started at any point.
+
+***
+
+## [Template Puzzle](../../blob/master/Assets/ModScripts/TemplatePuzzle.cs)
+
+A template for making a submodule script. Contains basic logging for every component/widget and every interaction method.
