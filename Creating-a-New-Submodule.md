@@ -48,6 +48,7 @@ public override void OnButtonPress()
     // This is where the actual code for the submodule will go; aka validating that the input was correct in the context of the submodule
 }
 ```
+To test your submodule, you can use modsettings to force the specific components for your submodule every time. For Windows, you can find the modsettings in `/AppData/LocalLow/DefaultCompany/AssetBundle/Modsettings/cruelModkit-settings.txt`. You need to play the module in Unity at least once for this to appear.
 
 ### Implementing the Submodule
 To make the submodule playable in-game, add it to the switch statement in the `AssignHandlers` method in [CruelModkitScript](../../blob/master/Assets/ModScripts/CruelModkitScript.cs). This is listed in ascending numerical order according to the binary to decimal conversion of the active components. The order can be found on the spreadsheet; simply find your submodule and then go up or down until you find another implemented module.
