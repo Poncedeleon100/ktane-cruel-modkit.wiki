@@ -1,21 +1,21 @@
 ## The Submodule Script
 
-### The [Puzzle](../../blob/master/Assets/ModScripts/Puzzle.cs) Class
-The first step when creating a submodule script is to inherit the [Puzzle](../../blob/master/Assets/ModScripts/Puzzle.cs) class. If you're not sure how to do this, make a copy of the [Template Puzzle](../../blob/master/Assets/ModScripts/TemplatePuzzle.cs) script and rename the script to be the name of your submodule. The name should be the full name of the submodule (including articles) written in pascal case. If there are any special symbols in the name, just ignore them.
+### The [Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/Puzzle.cs) Class
+The first step when creating a submodule script is to inherit the [Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/Puzzle.cs) class. If you're not sure how to do this, make a copy of the [Template Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/TemplatePuzzle.cs) script and rename the script to be the name of your submodule. The name should be the full name of the submodule (including articles) written in pascal case. If there are any special symbols in the name, just ignore them.
 
 ### The Constructor
 This part of the code will be ran immediately when the bomb is loaded.
 
-At minimum, it should include a log that says "Solving [submodule name]." and logging for each component used in the submodule. For consistency (and LFA compatibility), use the logging from in the [Template Puzzle](../../blob/master/Assets/ModScripts/TemplatePuzzle.cs) script, making changes only when absolutely necessary.
+At minimum, it should include a log that says "Solving [submodule name]." and logging for each component used in the submodule. For consistency (and LFA compatibility), use the logging from in the [Template Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/TemplatePuzzle.cs) script, making changes only when absolutely necessary.
 
 For more complicated submodules, this part will also include anything necessary for initializing the puzzle. Be sure to include logging for those steps as well.
 
-### The Actual Submodule ([Puzzle](../../blob/master/Assets/ModScripts/Puzzle.cs) Class Interact Methods)
-The actual solving process of the submodule is handled using a set of interaction methods within the [Puzzle](../../blob/master/Assets/ModScripts/Puzzle.cs) class. Since we're using inheritance, you only have to include the methods you'll actually use.
+### The Actual Submodule ([Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/Puzzle.cs) Class Interact Methods)
+The actual solving process of the submodule is handled using a set of interaction methods within the [Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/Puzzle.cs) class. Since we're using inheritance, you only have to include the methods you'll actually use.
 
-An example of one of the methods is shown below. It's copied exactly from the [Puzzle](../../blob/master/Assets/ModScripts/Puzzle.cs) class, except that it's an override method instead of a virtual method. Each of these methods work in very similar ways, so use the comments below to get a better understanding of what each part does. When implementing these methods into your submodule script, copy them exactly as they are from the [Puzzle](../../blob/master/Assets/ModScripts/Puzzle.cs) class and do NOT remove any part of the copied script unless absolutely necessary for consistency.
+An example of one of the methods is shown below. It's copied exactly from the [Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/Puzzle.cs) class, except that it's an override method instead of a virtual method. Each of these methods work in very similar ways, so use the comments below to get a better understanding of what each part does. When implementing these methods into your submodule script, copy them exactly as they are from the [Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/Puzzle.cs) class and do NOT remove any part of the copied script unless absolutely necessary for consistency.
 
-These are all included inside the [Template Puzzle](../../blob/master/Assets/ModScripts/TemplatePuzzle.cs) script.
+These are all included inside the [Template Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/TemplatePuzzle.cs) script.
 ```cs
 public override void OnButtonPress()
 {
