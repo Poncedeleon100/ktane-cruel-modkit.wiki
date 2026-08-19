@@ -1,4 +1,4 @@
-## [ComponentInfo](../../blob/master/Assets/ModScripts/ComponentInfo.cs)
+## [ComponentInfo](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/ComponentInfo.cs)
 * Generates component info to be used in the main script and puzzle script
 * Contains static fields that refer to the colors and strings used in the module
 * Contains methods that allow for easy logging and methods for generating specific components
@@ -63,11 +63,11 @@ There is a separate method present that generates the info for each component. F
 
 
 ### Logging
-There are a handful of methods at the end intended to work with the example logging messages ([Template Puzzle](../../blob/master/Assets/ModScripts/TemplatePuzzle.cs)). They simplify logging the component info.
+There are a handful of methods at the end intended to work with the example logging messages ([Template Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/TemplatePuzzle.cs)). They simplify logging the component info.
 
 ***
 
-## [CruelModkitScript](../../blob/master/Assets/ModScripts/CruelModkitScript.cs)
+## [CruelModkitScript](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/CruelModkitScript.cs)
 
 Main script, handles selection of components.
 
@@ -98,7 +98,7 @@ There are several methods present to allow for certain components to be regenera
 
 ***
 
-## [Puzzle](../../blob/master/Assets/ModScripts/Puzzle.cs)
+## [Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/Puzzle.cs)
 
 Base class for every puzzle. Also serves as the default behavior for every component. Actual puzzles with solvable mechanics override individual button methods, and the rest are inherited (they do nothing in theory but in practice will usually strike if interacted with).
 
@@ -115,6 +115,6 @@ These are present to make the arrow flashing consistent across modules.
 
 ***
 
-## [Template Puzzle](../../blob/master/Assets/ModScripts/TemplatePuzzle.cs)
+## [Template Puzzle](../../ktane-cruel-modkit/blob/master/Assets/ModScripts/TemplatePuzzle.cs)
 
 A template for making a submodule script. Contains basic logging for every component/widget and every interaction method.
